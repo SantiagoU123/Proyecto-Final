@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link th:href="@{/css-bootstrap/bootstrap.min.css}" rel="stylesheet">
+        <link th:href="@{/css-común/css-footer.css}" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Concert+One&family=Dekko&family=Dosis:wght@200&family=Edu+NSW+ACT+Foundation:wght@400;500&family=Exo:ital,wght@1,100;1,200&family=Patrick+Hand&family=Pixelify+Sans&family=Red+Hat+Display:wght@300&family=Source+Sans+3:wght@200;300&display=swap" rel="stylesheet">
+    </head>
+    <footer>
+        <div class="footer-content">
+          <div class="footer-logo">
+            <img th:src="@{/multimedia/img/logo.png}" alt="logo gimnasio">
+          </div>
+
+          <div class="footer-column">
+            <ul class="enlaces">
+              <li class="enlaces-link">
+                <a th:href="@{/inicio}" th:text="#{inicio.f}"></a>
+              </li>
+              <li class="enlaces-link">
+                <a th:href="@{/sobre_nosotros}" th:text="#{sobre.f}"></a>
+              </li>
+              <li class="enlaces-link">
+                <a th:href="@{/contacto}" th:text="#{contacto.f}"></a>
+              </li>
+            </ul>
+            <div class="redes">
+              <a th:href="@{https://www.instagram.com/jain_sport_box}" target="_blank" class="btn-redes">
+                <img th:src="@{/multimedia/sgv/instagram-amarillo.svg}" alt="Logo de Instagram" class="img-footer-redes">
+              </a>
+              <a th:href="@{https://www.facebook.com/people/Crossfit-JAIN-SPORT-BOX/61575280493186}" target="_blank" class="btn-redes">
+                <img th:src="@{/multimedia/sgv/facebook-amarillo.svg}" alt="Logo de Facebook" class="img-footer-redes">
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="derechos">
+          <span th:text="#{derechos}"></span>
+        </div>
+
+    </footer>
+</html>

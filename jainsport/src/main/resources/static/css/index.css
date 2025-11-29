@@ -1,0 +1,626 @@
+/* ============================================
+   INDEX.CSS - JAINSPORT GYM
+   Paleta: Negro, Blanco, Rojo, Gris
+   ============================================ */
+
+/* === VARIABLES DE COLORES === */
+:root {
+  --color-negro: #0d0d0d;
+  --color-gris-oscuro: #1f1f1f;
+  --color-gris: #5a5a5a;
+  --color-gris-claro: #f5f5f5;
+  --color-blanco: #ffffff;
+  --color-rojo: #e63946;
+  --color-rojo-hover: #d62828;
+}
+
+/* === RESET Y ESTILOS GENERALES === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-blanco);
+  font-family: 'Roboto', sans-serif;
+  color: var(--color-negro);
+  overflow-x: hidden;
+}
+
+/* === HERO SECTION === */
+.hero-section {
+  background: linear-gradient(135deg, #0d0d0d 0%, #2a2a2a 100%);
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  color: var(--color-blanco);
+  padding: 80px 20px;
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(230, 57, 70, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  top: -250px;
+  right: -250px;
+  animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+.hero-content {
+  text-align: center;
+  z-index: 2;
+  max-width: 900px;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 5rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  letter-spacing: -3px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hero-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-rojo);
+  margin-bottom: 35px;
+  text-transform: uppercase;
+}
+
+.hero-description {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+}
+
+.hero-btn {
+  background-color: var(--color-rojo);
+  color: var(--color-blanco);
+  padding: 20px 55px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 8px 25px rgba(230, 57, 70, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.hero-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.hero-btn:hover {
+  background-color: var(--color-rojo-hover);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(230, 57, 70, 0.6);
+}
+
+/* === BARRA DE CALORÍAS === */
+.calories-bar {
+  background-color: var(--color-rojo);
+  color: var(--color-blanco);
+  padding: 25px 0;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  box-shadow: 0 5px 20px rgba(230, 57, 70, 0.3);
+}
+
+/* === TÍTULOS DE SECCIÓN === */
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--color-negro);
+  text-align: center;
+  margin: 70px 0 50px 0;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 6px;
+  background: linear-gradient(90deg, transparent, var(--color-rojo), transparent);
+  margin: 25px auto 0;
+  border-radius: 3px;
+}
+
+/* === SECCIÓN SOBRE NOSOTROS === */
+.about-section {
+  background-color: var(--color-gris-claro);
+  padding: 90px 20px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.about-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  position: relative;
+}
+
+.about-images::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, transparent 30%, rgba(230, 57, 70, 0.1) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.about-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  transition: all 0.4s ease;
+}
+
+.about-img:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 0 20px 50px rgba(230, 57, 70, 0.3);
+}
+
+.about-text {
+  padding: 20px;
+}
+
+.about-label {
+  color: var(--color-rojo);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.about-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--color-negro);
+  margin-bottom: 25px;
+  line-height: 1.2;
+}
+
+.about-description {
+  font-size: 1.15rem;
+  color: var(--color-gris);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+/* === TARJETAS DE SERVICIOS === */
+.services-section {
+  padding: 90px 20px;
+  background-color: var(--color-blanco);
+}
+
+.service-card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  height: 100%;
+  background: var(--color-blanco);
+}
+
+.service-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 20px 50px rgba(230, 57, 70, 0.25);
+}
+
+.service-img {
+  height: 280px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover .service-img {
+  transform: scale(1.1);
+}
+
+.service-body {
+  background-color: var(--color-blanco);
+  padding: 30px;
+}
+
+.service-title {
+  color: var(--color-rojo);
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 18px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.service-text {
+  color: var(--color-gris);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* === CALCULADORA IMC === */
+.imc-section {
+  background: linear-gradient(135deg, #0d0d0d 0%, #2a2a2a 100%);
+  padding: 90px 20px;
+  color: var(--color-blanco);
+  position: relative;
+  overflow: hidden;
+}
+
+.imc-section::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(230, 57, 70, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  bottom: -200px;
+  left: -200px;
+}
+
+.imc-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.imc-form-box {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 50px;
+  border-radius: 25px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+}
+
+.imc-title {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--color-rojo);
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.imc-form-box .form-label {
+  color: var(--color-blanco);
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+
+.imc-form-box .form-control {
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-blanco);
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.imc-form-box .form-control:focus {
+  border-color: var(--color-rojo);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 0.2rem rgba(230, 57, 70, 0.25);
+  color: var(--color-blanco);
+  outline: none;
+}
+
+.imc-form-box .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-calculate {
+  background-color: var(--color-rojo);
+  color: var(--color-blanco);
+  border: none;
+  padding: 18px 45px;
+  border-radius: 50px;
+  font-weight: 700;
+  text-transform: uppercase;
+  width: 100%;
+  margin-top: 25px;
+  transition: all 0.4s ease;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.btn-calculate:hover {
+  background-color: var(--color-rojo-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(230, 57, 70, 0.5);
+}
+
+.imc-result-box {
+  margin-top: 35px;
+  padding: 25px;
+  background: rgba(230, 57, 70, 0.1);
+  border-radius: 15px;
+  border: 2px solid rgba(230, 57, 70, 0.3);
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.imc-table {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+  width: 100%;
+}
+
+.imc-table thead {
+  background-color: var(--color-rojo);
+  color: var(--color-blanco);
+}
+
+.imc-table thead th {
+  padding: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.imc-table tbody td {
+  padding: 18px 20px;
+  color: var(--color-negro);
+  background-color: var(--color-blanco);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  font-weight: 500;
+}
+
+.imc-table tbody tr:hover {
+  background: rgba(230, 57, 70, 0.1);
+}
+
+/* === PLANES DE MEMBRESÍA === */
+.plans-section {
+  background: var(--color-gris-claro);
+  padding: 90px 20px;
+}
+
+.plan-card {
+  background: var(--color-blanco);
+  border: 3px solid transparent;
+  border-radius: 25px;
+  padding: 45px;
+  text-align: center;
+  transition: all 0.4s ease;
+  height: 100%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.plan-card:hover {
+  border-color: var(--color-rojo);
+  transform: translateY(-12px);
+  box-shadow: 0 25px 60px rgba(230, 57, 70, 0.2);
+}
+
+.plan-name {
+  color: var(--color-negro);
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.plan-price {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--color-rojo);
+  margin: 25px 0;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.plan-divider {
+  border: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-rojo), transparent);
+  margin: 25px 0;
+}
+
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0;
+  text-align: left;
+}
+
+.plan-features li {
+  padding: 12px 0;
+  color: var(--color-gris);
+  font-size: 1.1rem;
+  position: relative;
+  padding-left: 30px;
+}
+
+.plan-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--color-rojo);
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.btn-plan {
+  background-color: var(--color-rojo);
+  color: var(--color-blanco);
+  border: none;
+  padding: 18px 45px;
+  border-radius: 50px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.4s ease;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 20px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.btn-plan:hover {
+  background-color: var(--color-rojo-hover);
+  color: var(--color-blanco);
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(230, 57, 70, 0.4);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1200px) {
+  .hero-title {
+    font-size: 4rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 2rem;
+  }
+
+  .about-grid,
+  .imc-container {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.8rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.8rem;
+  }
+
+  .hero-btn {
+    padding: 16px 40px;
+    font-size: 1rem;
+  }
+
+  .about-images {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+  }
+
+  .imc-form-box {
+    padding: 35px;
+  }
+
+  .service-img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.5rem;
+  }
+
+  .about-title {
+    font-size: 2rem;
+  }
+
+  .plan-price {
+    font-size: 2.5rem;
+  }
+}

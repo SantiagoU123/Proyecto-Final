@@ -1,0 +1,247 @@
+/* ============================================
+   CONTACTO.CSS - JAIN SPORT WELLNESS
+   Paleta: Negro, Blanco, Rojo, Gris
+   ============================================ */
+
+/* === VARIABLES === */
+:root {
+  --color-negro: #0d0d0d;
+  --color-gris-oscuro: #1f1f1f;
+  --color-gris: #5a5a5a;
+  --color-gris-claro: #f5f5f5;
+  --color-blanco: #ffffff;
+  --color-rojo: #e63946;
+  --color-rojo-hover: #d62828;
+}
+
+/* === ESTILOS GENERALES === */
+body {
+  font-family: 'Roboto', sans-serif;
+  color: var(--color-negro);
+  background-color: var(--color-blanco);
+  margin: 0;
+  padding: 0;
+}
+
+/* === BANNER PRINCIPAL CON IMAGEN DE FONDO === */
+.content {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/multimedia/img/portadacontacto.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+.parrafo {
+  text-align: center;
+}
+
+.mi-margen {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: var(--color-blanco);
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === SECCIÓN PRINCIPAL === */
+.container-fluid.bg-body-secondary {
+  background-color: var(--color-blanco) !important;
+  padding: 60px 20px;
+}
+
+/* === TÍTULO "ENCUÉNTRANOS AQUÍ" === */
+.container-fluid.text-center .fs-2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  color: var(--color-negro);
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin-bottom: 15px;
+}
+
+.container-fluid.text-center hr {
+  width: 80px;
+  height: 4px;
+  background-color: var(--color-rojo);
+  border: none;
+  margin: 15px auto 30px auto;
+  opacity: 1;
+}
+
+/* === INFORMACIÓN DE CONTACTO === */
+.container-fluid.my-2 {
+  padding: 20px;
+  background-color: var(--color-gris-claro);
+  border-radius: 15px;
+  margin: 20px 0;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  border-left: 5px solid var(--color-rojo);
+}
+
+.container-fluid.my-2:hover {
+  transform: translateX(5px);
+  box-shadow: 0 8px 25px rgba(230, 57, 70, 0.2);
+}
+
+.container-fluid.my-2 .fw-bold {
+  color: var(--color-rojo);
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+}
+
+.container-fluid.my-2 div:not(.fw-bold) {
+  color: var(--color-gris);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+.container-fluid.my-2 .mx-4 {
+  margin-left: 30px !important;
+  font-style: italic;
+}
+
+/* === CONTENEDOR DEL MAPA === */
+.cont {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cont iframe {
+  width: 100%;
+  height: 500px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  transition: all 0.4s ease;
+}
+
+.cont iframe:hover {
+  box-shadow: 0 20px 50px rgba(230, 57, 70, 0.3);
+  transform: scale(1.02);
+}
+
+/* === DISEÑO DE COLUMNAS === */
+.col-lg-6 {
+  padding: 20px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1200px) {
+  .mi-margen {
+    font-size: 3.5rem;
+  }
+
+  .cont iframe {
+    height: 450px;
+  }
+}
+
+@media (max-width: 992px) {
+  .mi-margen {
+    font-size: 3rem;
+  }
+
+  .content {
+    min-height: 45vh;
+    padding: 60px 20px;
+  }
+
+  .container-fluid.bg-body-secondary {
+    padding: 50px 15px;
+  }
+
+  .cont iframe {
+    height: 400px;
+    margin-top: 30px;
+  }
+
+  .container-fluid.my-2 {
+    margin: 15px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .mi-margen {
+    font-size: 2.5rem;
+  }
+
+  .content {
+    min-height: 40vh;
+  }
+
+  .container-fluid.my-2 .fw-bold {
+    font-size: 1.3rem;
+  }
+
+  .container-fluid.my-2 div:not(.fw-bold) {
+    font-size: 1rem;
+  }
+
+  .cont iframe {
+    height: 350px;
+  }
+}
+
+@media (max-width: 576px) {
+  .mi-margen {
+    font-size: 2rem;
+  }
+
+  .content {
+    padding: 50px 15px;
+  }
+
+  .container-fluid.bg-body-secondary {
+    padding: 40px 10px;
+  }
+
+  .container-fluid.text-center .fs-2 {
+    font-size: 1.8rem !important;
+  }
+
+  .container-fluid.my-2 {
+    padding: 15px;
+  }
+
+  .container-fluid.my-2 .fw-bold {
+    font-size: 1.2rem;
+  }
+
+  .container-fluid.my-2 div:not(.fw-bold) {
+    font-size: 0.95rem;
+  }
+
+  .cont {
+    padding: 10px;
+  }
+
+  .cont iframe {
+    height: 300px;
+  }
+}

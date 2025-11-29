@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+    <title th:text="#{ti.jain.home}"></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<main>
+    <nav class="navbar navbar-expand-lg bg-body-secondary">
+        <div class="container-fluid justify-content-end">
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNavDropdown">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+
+                    <!-- Idiomas -->
+                    <li class="nav-item dropdown mx-2">
+                        <a class="nav-link dropdown-toggle fs-5" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-globe"></i> [[#{navbar.idioma}]]
+                        </a>
+                        <ul class="dropdown-menu shadow-lg">
+                            <li><a class="dropdown-item fs-5" th:href="@{?lang=es}">[[#{navbar.espanol}]]</a></li>
+                            <li><a class="dropdown-item fs-5" th:href="@{?lang=en}">[[#{navbar.ingles}]]</a></li>
+                            <li><a class="dropdown-item fs-5" th:href="@{?lang=pt_BR}">[[#{navbar.brasileño}]]</a></li>
+                            <li><a class="dropdown-item fs-5" th:href="@{?lang=ru}">[[#{navbar.ruso}]]</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Panel admin -->
+                    <li class="nav-item mx-2" th:if="${isAdmin}">
+                        <a class="nav-link fs-5" th:href="@{/adminmenu}" th:text="#{admin.view}"></a>
+                    </li>
+
+                    <!-- Logout -->
+                    <li class="nav-item mx-2 mi-pointer">
+                        <a class="nav-link fs-5"
+                           onclick="document.getElementById('logoutForm').submit();"
+                           th:text="#{cerrar.sesion}">
+                        </a>
+
+                        <form id="logoutForm" th:action="@{/logout}" method="post" style="display: none;">
+                            <input type="hidden" name="_csrf" th:value="${_csrf.token}"/>
+                        </form>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+</main>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="container welcome-container">
+
+    <!-- ADMIN -->
+    <section th:if="${isAdmin}">
+        <h1 class="section-title" th:text="#{home.admin.titulo}">Panel de Administrador</h1>
+        <p class="welcome-text" th:text="#{home.admin.bienvenida}">
+            Bienvenido, administrador.
+        </p>
+
+        <a href="/adminmenu" class="btn-gym mt-3" th:text="#{home.admin.irpanel}"></a>
+
+        <!-- TABLA DE SOLICITUDES PENDIENTES -->
+        <div class="mt-5">
+            <h2 class="section-title" th:text="#{home.admin.solicitudes}"></h2>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered mt-3">
+                    <thead class="table-dark">
+                        <tr>
+                            <th th:text="#{home.solicitudes.nombre}"></th>
+                            <th th:text="#{home.solicitudes.email}"></th>
+                            <th th:text="#{home.solicitudes.estado}"></th>
+                            <th th:text="#{home.solicitudes.acciones}"></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="sol : ${solicitudesPendientes}">
+                            <td th:text="${sol.nombre}"></td>
+                            <td th:text="${sol.email}"></td>
+                            <td th:text="${sol.estadoAprobacion}"></td>
+                            <td>
+                                <a th:href="@{'/maestro/aprobar/' + ${sol.id}}" class="btn btn-success btn-sm">
+                                    <i class="bi bi-check-circle"></i> [[#{home.solicitudes.aprobar}]]
+                                </a>
+                                <a th:href="@{'/maestro/rechazar/' + ${sol.id}}" class="btn btn-danger btn-sm">
+                                    <i class="bi bi-x-circle"></i> [[#{home.solicitudes.rechazar}]]
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(solicitudesPendientes)}">
+                            <td colspan="4" class="text-center py-3 text-muted">
+                                [[#{home.solicitudes.vacio}]]
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- USUARIO NORMAL -->
+    <section th:unless="${isAdmin}">
+        <h1 class="section-title" th:text="#{home.user.bienvenida}"></h1>
+        <p class="welcome-text" th:text="#{home.user.descripcion}"></p>
+    </section>
+
+    <!-- TABLA DE CLASES PROGRAMADAS -->
+    <section class="section-classes">
+        <div class="classes-header">
+            <h2 class="section-title-classes" th:text="#{home.clases.titulo}"></h2>
+            
+            <!-- AGREGAR CLASE: ADMIN O MAESTRO -->
+           <div th:if="${isAdmin} or ${isMaestro}">
+                <a href="/clases/agregar" class="btn-add-class">
+                    <i class="bi bi-plus-circle"></i>
+                    <span th:text="#{home.clases.agregar}"></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="table-responsive table-classes">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th th:text="#{home.clases.dia}"></th>
+                        <th th:text="#{home.clases.hora}"></th>
+                        <th th:text="#{home.clases.tipo}"></th>
+                        <th th:text="#{home.clases.instructor}"></th>
+                        <th th:text="#{home.clases.duracion}"></th>
+                        <th th:text="#{home.clases.cupos}"></th>
+
+                        <!-- ADMIN O MAESTRO -->
+                        <th th:if="${isAdmin} or ${isMaestro}" th:text="#{home.clases.acciones}"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="clase : ${clases}">
+                        <td th:text="${clase.dia}"></td>
+                        <td th:text="${clase.hora}"></td>
+                        <td th:text="${clase.tipo}"></td>
+                        <td th:text="${clase.instructor}"></td>
+                        <td th:text="${clase.duracion}"></td>
+                        <td th:text="${clase.cuposDisponibles + '/' + clase.cuposTotal}"></td>
+
+                        <!-- ADMIN O MAESTRO -->
+                       <td th:if="${isAdmin} or ${isMaestro}">
+                            <a th:href="@{/clases/editar/{id}(id=${clase.id})}"
+                               class="btn btn-admin btn-edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+
+                            <form th:action="@{/clases/eliminar/{id}(id=${clase.id})}"
+                                  method="post"
+                                  class="form-delete"
+                                  onsubmit="return confirm('¿Eliminar clase?');">
+                                <input type="hidden" name="_csrf" th:value="${_csrf.token}"/>
+                                <button type="submit" class="btn btn-admin btn-delete">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(clases)}">
+                        <td colspan="7" class="text-center text-muted py-4">
+                            <i class="bi bi-calendar-x fs-1 d-block mb-2"></i>
+                            <span th:text="#{home.clases.vacio}"></span>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+

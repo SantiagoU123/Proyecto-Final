@@ -1,0 +1,357 @@
+/* ============================================
+   CSS-HEADER.CSS - JAINSPORT GYM
+   Paleta: Negro, Blanco, Rojo, Gris
+   ============================================ */
+
+/* === VARIABLES === */
+:root {
+  --color-negro: #0d0d0d;
+  --color-gris-oscuro: #1f1f1f;
+  --color-gris: #5a5a5a;
+  --color-blanco: #ffffff;
+  --color-rojo: #e63946;
+  --color-rojo-hover: #d62828;
+}
+
+/* === HEADER PRINCIPAL (DESKTOP) === */
+.menu {
+  background-color: var(--color-negro);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  gap: 20px;
+}
+
+.menu .logo {
+  height: 55px;
+  width: auto;
+  transition: transform 0.3s ease;
+}
+
+.menu .logo:hover {
+  transform: scale(1.05);
+}
+
+/* === BOTONES DEL MENÚ === */
+.menu-buttons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.mi-btn {
+  background-color: transparent;
+  color: var(--color-blanco);
+  border: 2px solid transparent;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mi-btn:hover {
+  background-color: var(--color-rojo);
+  border-color: var(--color-rojo);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+}
+
+/* === DROPDOWN IDIOMA === */
+.dropdown {
+  position: relative;
+}
+
+.btn-outline-warning {
+  background-color: transparent !important;
+  color: var(--color-blanco) !important;
+  border: 2px solid var(--color-blanco) !important;
+  padding: 10px 20px !important;
+  border-radius: 25px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-outline-warning:hover {
+  background-color: var(--color-rojo) !important;
+  border-color: var(--color-rojo) !important;
+  color: var(--color-blanco) !important;
+}
+
+.dropdown-menu {
+  background-color: var(--color-gris-oscuro) !important;
+  border: 2px solid var(--color-rojo) !important;
+  border-radius: 15px !important;
+  padding: 10px 0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dropdown-item {
+  color: var(--color-blanco) !important;
+  padding: 12px 25px !important;
+  transition: all 0.3s ease !important;
+  font-weight: 500 !important;
+}
+
+.dropdown-item:hover {
+  background-color: var(--color-rojo) !important;
+  color: var(--color-blanco) !important;
+}
+
+/* === INICIO DE SESIÓN === */
+.inicio-sesion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inicio-sesion img {
+  width: 30px;
+  height: 30px;
+  filter: brightness(0) invert(1);
+}
+
+.btn-inicio {
+  background-color: var(--color-rojo);
+  color: var(--color-blanco);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.btn-inicio:hover {
+  background-color: var(--color-rojo-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(230, 57, 70, 0.5);
+}
+
+/* === REDES SOCIALES === */
+.enlaces-redes {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-redes {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.btn-redes:hover {
+  background-color: var(--color-rojo);
+  border-color: var(--color-rojo);
+  transform: scale(1.1);
+}
+
+.img-redes {
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(1);
+}
+
+/* === MENÚ MÓVIL === */
+.menu2 {
+  display: none;
+  background-color: var(--color-negro);
+  padding: 15px 20px;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.menu2 .logo {
+  height: 45px;
+  width: auto;
+}
+
+.mi-btn-menu {
+  background-color: transparent;
+  border: 2px solid var(--color-blanco);
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mi-btn-menu:hover {
+  background-color: var(--color-rojo);
+  border-color: var(--color-rojo);
+}
+
+.mi-btn-menu img {
+  width: 28px;
+  height: 28px;
+  filter: brightness(0) invert(1);
+}
+
+/* === DROPDOWN MÓVIL === */
+.mi-dropdown-menu {
+  display: none;
+  background-color: var(--color-gris-oscuro);
+  padding: 20px;
+  border-radius: 0 0 15px 15px;
+  position: absolute;
+  width: 100%;
+  top: 100%;
+  left: 0;
+  z-index: 999;
+}
+
+.mi-dropdown-menu.active {
+  display: block;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mi-dropdown-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.mi-dropdown-menu ul li {
+  margin-bottom: 10px;
+}
+
+.mi-dropdown-menu ul li a {
+  color: var(--color-blanco);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 12px 15px;
+  display: block;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.mi-dropdown-menu ul li a:hover {
+  background-color: var(--color-rojo);
+  padding-left: 25px;
+}
+
+/* === INICIO SESIÓN MÓVIL === */
+.mi-drop-inicio-sesion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+  justify-content: center;
+}
+
+.mi-drop-inicio-sesion img {
+  width: 28px;
+  height: 28px;
+  filter: brightness(0) invert(1);
+}
+
+.mi-drop-btn-inicio {
+  background-color: var(--color-rojo);
+  color: var(--color-blanco);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.mi-drop-btn-inicio:hover {
+  background-color: var(--color-rojo-hover);
+  transform: scale(1.05);
+}
+
+/* === REDES SOCIALES MÓVIL === */
+.drop-enlaces-redes {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.drop-btn-redes {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.drop-btn-redes:hover {
+  background-color: var(--color-rojo);
+  border-color: var(--color-rojo);
+  transform: scale(1.1);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1200px) {
+  .menu {
+    padding: 15px 25px;
+  }
+  
+  .enlaces-redes {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 992px) {
+  .menu {
+    display: none;
+  }
+  
+  .menu2 {
+    display: flex;
+  }
+}
+
+@media (max-width: 576px) {
+  .menu2 {
+    padding: 12px 15px;
+  }
+  
+  .menu2 .logo {
+    height: 38px;
+  }
+  
+  .mi-dropdown-menu {
+    padding: 15px;
+  }
+}

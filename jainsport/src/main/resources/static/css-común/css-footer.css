@@ -1,0 +1,237 @@
+/* ============================================
+   CSS-FOOTER.CSS - JAIN SPORTS BOX
+   Paleta: Negro, Rojo, Blanco, Gris
+   ============================================ */
+
+/* === VARIABLES === */
+:root {
+  --color-negro: #0d0d0d;
+  --color-gris-oscuro: #1f1f1f;
+  --color-blanco: #ffffff;
+  --color-gris: #2a2a2a;
+  --color-rojo: #e63946;
+}
+
+/* === FOOTER PRINCIPAL === */
+footer {
+  background-color: var(--color-negro);
+  color: var(--color-blanco);
+  padding: 35px 0 0 0; /* MÁS PEQUEÑO */
+  margin-top: 0;
+  position: relative;
+  border-top: 4px solid var(--color-rojo);
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 35px 25px 35px; /* MÁS PEQUEÑO */
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* === LOGO === */
+.footer-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px; /* más compacto */
+}
+
+.footer-logo img {
+  width: 100%;
+  max-width: 220px;  /* MÁS GRANDE */
+  max-height: 160px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.footer-logo img:hover {
+  transform: scale(1.05);
+}
+
+/* === COLUMNA DE ENLACES Y REDES === */
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  align-items: flex-start;
+}
+
+/* === ENLACES === */
+.enlaces {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.enlaces-link {
+  transition: all 0.3s ease;
+}
+
+.enlaces-link a {
+  color: var(--color-blanco); /* YA NO ES AMARILLO */
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 6px 0;
+  display: inline-block;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+.enlaces-link a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-rojo);
+  transition: width 0.3s ease;
+}
+
+.enlaces-link a:hover {
+  color: var(--color-rojo);
+  padding-left: 8px;
+}
+
+.enlaces-link a:hover::after {
+  width: 100%;
+}
+
+/* === REDES SOCIALES === */
+.redes {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: 5px;
+}
+
+.redes .btn-redes {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 2px solid var(--color-blanco); /* CAMBIO */
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* HOVER ROJO */
+.redes .btn-redes:hover {
+  background-color: var(--color-rojo);
+  border-color: var(--color-rojo);
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 6px 15px rgba(230, 57, 70, 0.5);
+}
+
+/* SVG BLANCOS AUTOMÁTICOS */
+.img-footer-redes {
+  width: 26px; /* UN POCO MÁS GRANDES */
+  height: 26px;
+  filter: brightness(0) invert(1); /* RECOLOREA A BLANCO */
+  transition: transform 0.3s ease;
+}
+
+.redes .btn-redes:hover .img-footer-redes {
+  transform: scale(1.15);
+  filter: none; /* deja su color natural sobre el rojo */
+}
+
+/* === DERECHOS === */
+.derechos {
+  background-color: var(--color-gris);
+  padding: 15px 30px; /* más pequeño */
+  text-align: center;
+  border-top: none;
+}
+
+.derechos span {
+  color: var(--color-blanco);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 992px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 0 30px 20px 30px;
+    text-align: center;
+  }
+
+  .footer-column {
+    align-items: center;
+  }
+
+  .enlaces {
+    align-items: center;
+  }
+
+  .redes {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  footer {
+    padding: 25px 0 0 0;
+  }
+
+  .footer-logo img {
+    max-width: 180px;
+    max-height: 130px;
+  }
+
+  .enlaces-link a {
+    font-size: 0.95rem;
+  }
+
+  .derechos {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-content {
+    gap: 18px;
+  }
+
+  .footer-logo img {
+    max-width: 150px;
+    max-height: 110px;
+  }
+
+  .redes .btn-redes {
+    width: 42px;
+    height: 42px;
+  }
+
+  .img-footer-redes {
+    width: 22px;
+    height: 22px;
+  }
+
+  .derechos {
+    padding: 12px;
+  }
+
+  .derechos span {
+    font-size: 0.78rem;
+  }
+}
+

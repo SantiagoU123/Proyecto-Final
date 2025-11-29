@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="#{ti.jain.inicio}">Jainsport Gym</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Bootstrap CSS -->
+ <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+  
+  <!-- CSS Personalizado -->
+  <link th:href="@{/css/index.css}" rel="stylesheet">
+  
+  <!-- JavaScript -->
+  <script th:src="@{/js/calcu-imc.js}"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER -->
+    <header th:insert="común/header"></header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <h1 class="hero-title" th:text="#{transforma}">TRANSFORMA TU</h1>
+          <h2 class="hero-subtitle" th:text="#{cuerpo}">CUERPO</h2>
+          <p class="hero-description" th:text="#{hero.descripcion}"></p>
+          <a th:href="@{/clases}">
+            <button class="hero-btn" th:text="#{descubre}">COMENZAR AHORA</button>
+          </a>
+        </div>
+      </section>
+
+      <!-- BARRA DE CALORÍAS -->
+      <div class="calories-bar">
+        <span th:text="#{calorías}">🔥 QUEMA CALORÍAS • TRANSFORMA TU VIDA • SUPERA TUS LÍMITES 🔥</span>
+      </div>
+
+      <!-- CALCULADORA IMC -->
+      <section class="imc-section">
+        <h2 class="section-title" style="color: white; margin-top: 0;" th:text="#{calcu}">CALCULA TU IMC</h2>
+        
+        <div class="imc-container">
+          <!-- Formulario -->
+          <div class="imc-form-box">
+            <h3 class="imc-title" th:text="#{calcu}">Calculadora de IMC</h3>
+            <form id="imcForm">
+              <div class="mb-4">
+                <label for="peso" class="form-label" th:text="#{peso}">Peso (kg)</label>
+                <input type="number" id="peso" class="form-control" placeholder="Ej: 70" required>
+              </div>
+              <div class="mb-4">
+                <label for="altura" class="form-label" th:text="#{altura}">Altura (m)</label>
+                <input type="number" id="altura" class="form-control" step="0.01" placeholder="Ej: 1.75" required>
+              </div>
+              <button type="button" onclick="calcularIMC()" class="btn-calculate" th:text="#{cálculo}">CALCULAR IMC</button>
+            </form>
+            <div class="imc-result-box">
+              <span th:text="#{resultado}">Resultado: </span>
+              <span id="resultadoCalculo">-</span>
+            </div>
+          </div>
+          
+          <!-- Tabla de clasificación -->
+          <div>
+            <table class="table imc-table">
+              <thead>
+                <tr>
+                  <th th:text="#{imc}">IMC</th>
+                  <th th:text="#{cls}">Clasificación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td th:text="#{diez.ocho}">&lt; 18.5</td>
+                  <td th:text="#{bajo.peso}">Bajo peso</td>
+                </tr>
+                <tr>
+                  <td th:text="#{veinti.cuatro}">18.5 - 24.9</td>
+                  <td th:text="#{saludable}">Peso saludable</td>
+                </tr>
+                <tr>
+                  <td th:text="#{veinti.nueve}">25 - 29.9</td>
+                  <td th:text="#{exceso.peso}">Sobrepeso</td>
+                </tr>
+                <tr>
+                  <td th:text="#{treinta}">&gt;= 30</td>
+                  <td th:text="#{obeso}">Obesidad</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOBRE NOSOTROS -->
+      <section class="about-section">
+        <div class="about-grid">
+          <div class="about-images d-none d-lg-grid">
+            <img src="/multimedia/img/img1.jpg" alt="Gimnasio 1" class="about-img">
+            <img src="/multimedia/img/img2.jpg" alt="Gimnasio 2" class="about-img">
+          </div>
+          <div class="about-text">
+            <div class="about-label" th:text="#{conoce.sobre.nosotros}">CONÓCENOS</div>
+            <h2 class="about-title" th:text="#{elegirnos}">¿Por qué elegirnos?</h2>
+            <p class="about-description" th:text="#{nuestro.gimnasio}">
+              Nuestro gimnasio ofrece las mejores instalaciones y equipamiento de última generación...
+            </p>
+            <p class="about-description" th:text="#{únete.aquí}">
+              Únete a nuestra comunidad y comienza tu transformación hoy mismo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Versión móvil -->
+        <div class="container d-lg-none mt-4">
+          <div class="row g-3">
+            <div class="col-6">
+              <img src="/multimedia/img/img1.jpg" class="about-img" style="height: 200px;">
+            </div>
+            <div class="col-6">
+              <img src="/multimedia/img/img2.jpg" class="about-img" style="height: 200px;">
+            </div>
+          </div>
+          <div class="about-text mt-4">
+            <div class="about-label" th:text="#{conoce.sobre.nosotros}">CONÓCENOS</div>
+            <h2 class="about-title" style="font-size: 2rem;" th:text="#{elegirnos}">¿Por qué elegirnos?</h2>
+            <p class="about-description" th:text="#{nuestro.gimnasio}">Descripción...</p>
+            <p class="about-description" th:text="#{únete.aquí}">Únete...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICIOS -->
+      <section class="services-section">
+        <h2 class="section-title" th:text="#{servicios.gym}">NUESTROS SERVICIOS</h2>
+        
+        <div class="container">
+          <div class="row g-5">
+            <!-- Servicio 1 -->
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="service-card">
+                <img src="/multimedia/img/aoe_medical_services-500x0-c-default.jpg" class="service-img w-100" alt="Servicios médicos">
+                <div class="service-body">
+                  <h5 class="service-title" th:text="#{servicio.m}">Servicios Médicos</h5>
+                  <p class="service-text" th:text="#{descripción.servicio.m}">Atención médica profesional para tu seguridad.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Servicio 2 -->
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="service-card">
+                <img src="/multimedia/img/piscina.jpg" class="service-img w-100" alt="Piscina">
+                <div class="service-body">
+                  <h5 class="service-title" th:text="#{servicio.p}">Piscina</h5>
+                  <p class="service-text" th:text="#{descripción.servicio.p}">Piscina climatizada para tu comodidad.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Servicio 3 -->
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="service-card">
+                <img src="/multimedia/img/clasess.jpg" class="service-img w-100" alt="Clases">
+                <div class="service-body">
+                  <h5 class="service-title" th:text="#{servicio.c.f}">Clases Fitness</h5>
+                  <p class="service-text" th:text="#{descripción.servicio.c.f}">Clases grupales con instructores certificados.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Servicio 4 -->
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="service-card">
+                <img src="/multimedia/img/tiendaa.jpeg" class="service-img w-100" alt="Tienda">
+                <div class="service-body">
+                  <h5 class="service-title" th:text="#{servicio.t}">Tienda</h5>
+                  <p class="service-text" th:text="#{descripción.servicio.t}">Suplementos y equipamiento deportivo.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Servicio 5 -->
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="service-card">
+                <img src="/multimedia/img/cafeteria.jpg" class="service-img w-100" alt="Cafetería">
+                <div class="service-body">
+                  <h5 class="service-title" th:text="#{servicio.c}">Cafetería</h5>
+                  <p class="service-text" th:text="#{descripción.servicio.c}">Comida saludable y nutritiva.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Servicio 6 -->
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="service-card">
+                <img src="/multimedia/img/pesasarea.jpg" class="service-img w-100" alt="Área de pesas">
+                <div class="service-body">
+                  <h5 class="service-title" th:text="#{servicio.e.p}">Equipamiento</h5>
+                  <p class="service-text" th:text="#{descripción.servicio.e.p}">Máquinas y pesas de última generación.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLANES DE MEMBRESÍA -->
+      <section class="plans-section">
+        <h2 class="section-title" th:text="#{encontrar.plan}">PLANES DE MEMBRESÍA</h2>
+        
+        <div class="container">
+          <div class="row g-4">
+            <!-- Plan Básico -->
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="plan-card">
+                <h5 class="plan-name" th:text="#{plan.básico}">BÁSICO</h5>
+                <hr class="plan-divider">
+                <p class="plan-price" th:text="#{precio.básico}">$30/mes</p>
+                <ul class="plan-features">
+                  <li th:text="#{servicio.salud}">Servicio de salud</li>
+                  <li th:text="#{servicio.piscina}">Acceso a piscina</li>
+                  <li th:text="#{servicio.área}">Área de ejercicio</li>
+                </ul>
+                <a th:href="@{/login}" class="btn-plan" th:text="#{adquirir}">ADQUIRIR</a>
+              </div>
+            </div>
+            
+            <!-- Plan Estándar -->
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="plan-card">
+                <h5 class="plan-name" th:text="#{plan.estándar}">ESTÁNDAR</h5>
+                <hr class="plan-divider">
+                <p class="plan-price" th:text="#{precio.estándar}">$50/mes</p>
+                <ul class="plan-features">
+                  <li th:text="#{servicio.salud}">Servicio de salud</li>
+                  <li th:text="#{servicio.piscina}">Acceso a piscina</li>
+                  <li th:text="#{servicio.área}">Área de ejercicio</li>
+                  <li th:text="#{servicio.clases}">Clases grupales</li>
+                </ul>
+                <a th:href="@{/login}" class="btn-plan" th:text="#{adquirir}">ADQUIRIR</a>
+              </div>
+            </div>
+            
+            <!-- Plan Premium -->
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="plan-card">
+                <h5 class="plan-name" th:text="#{plan.premium}">PREMIUM</h5>
+                <hr class="plan-divider">
+                <p class="plan-price" th:text="#{precio.premium}">$80/mes</p>
+                <ul class="plan-features">
+                  <li th:text="#{servicio.salud}">Servicio de salud</li>
+                  <li th:text="#{servicio.piscina}">Acceso a piscina</li>
+                  <li th:text="#{servicio.área}">Área de ejercicio</li>
+                  <li th:text="#{servicio.clases}">Clases grupales</li>
+                  <li th:text="#{llevar.amigos}">Invita a amigos</li>
+                </ul>
+                <a th:href="@{/login}" class="btn-plan" th:text="#{adquirir}">ADQUIRIR</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer th:insert="común/footer"></footer>
+</body>
+</html>
